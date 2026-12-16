@@ -1,0 +1,236 @@
+syntax = "proto3";
+
+package bazi.v1;
+
+enum HeavenlyStem {
+  HEAVENLY_STEM_UNSPECIFIED = 0;
+  HEAVENLY_STEM_JIA = 1;  // 甲
+  HEAVENLY_STEM_YI = 2;  // 乙
+  HEAVENLY_STEM_BING = 3;  // 丙
+  HEAVENLY_STEM_DING = 4;  // 丁
+  HEAVENLY_STEM_WU = 5;  // 戊
+  HEAVENLY_STEM_JI = 6;  // 己
+  HEAVENLY_STEM_GENG = 7;  // 庚
+  HEAVENLY_STEM_XIN = 8;  // 辛
+  HEAVENLY_STEM_REN = 9;  // 壬
+  HEAVENLY_STEM_GUI = 10;  // 癸
+}
+
+enum EarthlyBranch {
+  EARTHLY_BRANCH_UNSPECIFIED = 0;
+  EARTHLY_BRANCH_ZI = 1;  // 子
+  EARTHLY_BRANCH_CHOU = 2;  // 丑
+  EARTHLY_BRANCH_YIN = 3;  // 寅
+  EARTHLY_BRANCH_MAO = 4;  // 卯
+  EARTHLY_BRANCH_CHEN = 5;  // 辰
+  EARTHLY_BRANCH_SI = 6;  // 巳
+  EARTHLY_BRANCH_WU = 7;  // 午
+  EARTHLY_BRANCH_WEI = 8;  // 未
+  EARTHLY_BRANCH_SHEN = 9;  // 申
+  EARTHLY_BRANCH_YOU = 10;  // 酉
+  EARTHLY_BRANCH_XU = 11;  // 戌
+  EARTHLY_BRANCH_HAI = 12;  // 亥
+}
+
+enum FiveElement {
+  FIVE_ELEMENT_UNSPECIFIED = 0;
+  FIVE_ELEMENT_WOOD = 1;  // 木
+  FIVE_ELEMENT_FIRE = 2;  // 火
+  FIVE_ELEMENT_EARTH = 3;  // 土
+  FIVE_ELEMENT_METAL = 4;  // 金
+  FIVE_ELEMENT_WATER = 5;  // 水
+}
+
+enum YinYang {
+  YIN_YANG_UNSPECIFIED = 0;
+  YIN_YANG_YANG = 1;  // 阳|陽
+  YIN_YANG_YIN = 2;  // 阴|陰
+}
+
+enum TenGod {
+  TEN_GOD_UNSPECIFIED = 0;
+  TEN_GOD_BI_JIAN = 1;  // 比肩
+  TEN_GOD_JIE_CAI = 2;  // 劫财|劫財
+  TEN_GOD_SHI_SHEN = 3;  // 食神
+  TEN_GOD_SHANG_GUAN = 4;  // 伤官|傷官
+  TEN_GOD_PIAN_CAI = 5;  // 偏财|偏財
+  TEN_GOD_ZHENG_CAI = 6;  // 正财|正財
+  TEN_GOD_QI_SHA = 7;  // 七杀|七殺
+  TEN_GOD_ZHENG_GUAN = 8;  // 正官
+  TEN_GOD_PIAN_YIN = 9;  // 偏印
+  TEN_GOD_ZHENG_YIN = 10;  // 正印
+}
+
+enum GrowthStage {
+  GROWTH_STAGE_UNSPECIFIED = 0;
+  GROWTH_STAGE_CHANG_SHENG = 1;  // 长生|長生
+  GROWTH_STAGE_MU_YU = 2;  // 沐浴
+  GROWTH_STAGE_GUAN_DAI = 3;  // 冠带|冠帶
+  GROWTH_STAGE_LIN_GUAN = 4;  // 临官|臨官
+  GROWTH_STAGE_DI_WANG = 5;  // 帝旺
+  GROWTH_STAGE_SHUAI = 6;  // 衰
+  GROWTH_STAGE_BING = 7;  // 病
+  GROWTH_STAGE_SI = 8;  // 死
+  GROWTH_STAGE_MU = 9;  // 墓
+  GROWTH_STAGE_JUE = 10;  // 绝|絕
+  GROWTH_STAGE_TAI = 11;  // 胎
+  GROWTH_STAGE_YANG = 12;  // 养|養
+}
+
+enum NaYin {
+  NA_YIN_UNSPECIFIED = 0;
+  NA_YIN_HAI_ZHONG_JIN = 1;  // 海中金
+  NA_YIN_LU_ZHONG_HUO = 2;  // 炉中火|爐中火
+  NA_YIN_DA_LIN_MU = 3;  // 大林木
+  NA_YIN_LU_PANG_TU = 4;  // 路旁土
+  NA_YIN_JIAN_FENG_JIN = 5;  // 剑锋金|劍鋒金
+  NA_YIN_SHAN_TOU_HUO = 6;  // 山头火|山頭火
+  NA_YIN_JIAN_XIA_SHUI = 7;  // 涧下水|澗下水
+  NA_YIN_CHENG_TOU_TU = 8;  // 城头土|城頭土
+  NA_YIN_BAI_LA_JIN = 9;  // 白蜡金|白蠟金
+  NA_YIN_YANG_LIU_MU = 10;  // 杨柳木|楊柳木
+  NA_YIN_QUAN_ZHONG_SHUI = 11;  // 泉中水
+  NA_YIN_WU_SHANG_TU = 12;  // 屋上土
+  NA_YIN_PI_LI_HUO = 13;  // 霹雳火|霹靂火
+  NA_YIN_SONG_BAI_MU = 14;  // 松柏木
+  NA_YIN_CHANG_LIU_SHUI = 15;  // 长流水|長流水
+  NA_YIN_SHA_ZHONG_JIN = 16;  // 沙中金
+  NA_YIN_SHAN_XIA_HUO = 17;  // 山下火
+  NA_YIN_PING_DI_MU = 18;  // 平地木
+  NA_YIN_BI_SHANG_TU = 19;  // 壁上土
+  NA_YIN_JIN_BO_JIN = 20;  // 金箔金
+  NA_YIN_FU_DENG_HUO = 21;  // 覆灯火|覆燈火
+  NA_YIN_TIAN_HE_SHUI = 22;  // 天河水
+  NA_YIN_DA_YI_TU = 23;  // 大驿土|大驛土
+  NA_YIN_CHAI_CHUAN_JIN = 24;  // 钗钏金|釵釧金
+  NA_YIN_SANG_ZHE_MU = 25;  // 桑柘木
+  NA_YIN_DA_XI_SHUI = 26;  // 大溪水
+  NA_YIN_SHA_ZHONG_TU = 27;  // 沙中土
+  NA_YIN_TIAN_SHANG_HUO = 28;  // 天上火
+  NA_YIN_SHI_LIU_MU = 29;  // 石榴木
+  NA_YIN_DA_HAI_SHUI = 30;  // 大海水
+}
+
+enum SolarTerm {
+  SOLAR_TERM_UNSPECIFIED = 0;
+  SOLAR_TERM_XIAO_HAN = 1;  // 小寒
+  SOLAR_TERM_DA_HAN = 2;  // 大寒
+  SOLAR_TERM_LI_CHUN = 3;  // 立春
+  SOLAR_TERM_YU_SHUI = 4;  // 雨水
+  SOLAR_TERM_JING_ZHE = 5;  // 惊蛰|驚蟄
+  SOLAR_TERM_CHUN_FEN = 6;  // 春分
+  SOLAR_TERM_QING_MING = 7;  // 清明
+  SOLAR_TERM_GU_YU = 8;  // 谷雨|穀雨
+  SOLAR_TERM_LI_XIA = 9;  // 立夏
+  SOLAR_TERM_XIAO_MAN = 10;  // 小满|小滿
+  SOLAR_TERM_MANG_ZHONG = 11;  // 芒种|芒種
+  SOLAR_TERM_XIA_ZHI = 12;  // 夏至
+  SOLAR_TERM_XIAO_SHU = 13;  // 小暑
+  SOLAR_TERM_DA_SHU = 14;  // 大暑
+  SOLAR_TERM_LI_QIU = 15;  // 立秋
+  SOLAR_TERM_CHU_SHU = 16;  // 处暑|處暑
+  SOLAR_TERM_BAI_LU = 17;  // 白露
+  SOLAR_TERM_QIU_FEN = 18;  // 秋分
+  SOLAR_TERM_HAN_LU = 19;  // 寒露
+  SOLAR_TERM_SHUANG_JIANG = 20;  // 霜降
+  SOLAR_TERM_LI_DONG = 21;  // 立冬
+  SOLAR_TERM_XIAO_XUE = 22;  // 小雪
+  SOLAR_TERM_DA_XUE = 23;  // 大雪
+  SOLAR_TERM_DONG_ZHI = 24;  // 冬至
+}
+
+enum SexagenaryCycle {
+  SEXAGENARY_CYCLE_UNSPECIFIED = 0;
+  SEXAGENARY_CYCLE_JIA_ZI = 1;  // 甲子
+  SEXAGENARY_CYCLE_YI_CHOU = 2;  // 乙丑
+  SEXAGENARY_CYCLE_BING_YIN = 3;  // 丙寅
+  SEXAGENARY_CYCLE_DING_MAO = 4;  // 丁卯
+  SEXAGENARY_CYCLE_WU_CHEN = 5;  // 戊辰
+  SEXAGENARY_CYCLE_JI_SI = 6;  // 己巳
+  SEXAGENARY_CYCLE_GENG_WU = 7;  // 庚午
+  SEXAGENARY_CYCLE_XIN_WEI = 8;  // 辛未
+  SEXAGENARY_CYCLE_REN_SHEN = 9;  // 壬申
+  SEXAGENARY_CYCLE_GUI_YOU = 10;  // 癸酉
+  SEXAGENARY_CYCLE_JIA_XU = 11;  // 甲戌
+  SEXAGENARY_CYCLE_YI_HAI = 12;  // 乙亥
+  SEXAGENARY_CYCLE_BING_ZI = 13;  // 丙子
+  SEXAGENARY_CYCLE_DING_CHOU = 14;  // 丁丑
+  SEXAGENARY_CYCLE_WU_YIN = 15;  // 戊寅
+  SEXAGENARY_CYCLE_JI_MAO = 16;  // 己卯
+  SEXAGENARY_CYCLE_GENG_CHEN = 17;  // 庚辰
+  SEXAGENARY_CYCLE_XIN_SI = 18;  // 辛巳
+  SEXAGENARY_CYCLE_REN_WU = 19;  // 壬午
+  SEXAGENARY_CYCLE_GUI_WEI = 20;  // 癸未
+  SEXAGENARY_CYCLE_JIA_SHEN = 21;  // 甲申
+  SEXAGENARY_CYCLE_YI_YOU = 22;  // 乙酉
+  SEXAGENARY_CYCLE_BING_XU = 23;  // 丙戌
+  SEXAGENARY_CYCLE_DING_HAI = 24;  // 丁亥
+  SEXAGENARY_CYCLE_WU_ZI = 25;  // 戊子
+  SEXAGENARY_CYCLE_JI_CHOU = 26;  // 己丑
+  SEXAGENARY_CYCLE_GENG_YIN = 27;  // 庚寅
+  SEXAGENARY_CYCLE_XIN_MAO = 28;  // 辛卯
+  SEXAGENARY_CYCLE_REN_CHEN = 29;  // 壬辰
+  SEXAGENARY_CYCLE_GUI_SI = 30;  // 癸巳
+  SEXAGENARY_CYCLE_JIA_WU = 31;  // 甲午
+  SEXAGENARY_CYCLE_YI_WEI = 32;  // 乙未
+  SEXAGENARY_CYCLE_BING_SHEN = 33;  // 丙申
+  SEXAGENARY_CYCLE_DING_YOU = 34;  // 丁酉
+  SEXAGENARY_CYCLE_WU_XU = 35;  // 戊戌
+  SEXAGENARY_CYCLE_JI_HAI = 36;  // 己亥
+  SEXAGENARY_CYCLE_GENG_ZI = 37;  // 庚子
+  SEXAGENARY_CYCLE_XIN_CHOU = 38;  // 辛丑
+  SEXAGENARY_CYCLE_REN_YIN = 39;  // 壬寅
+  SEXAGENARY_CYCLE_GUI_MAO = 40;  // 癸卯
+  SEXAGENARY_CYCLE_JIA_CHEN = 41;  // 甲辰
+  SEXAGENARY_CYCLE_YI_SI = 42;  // 乙巳
+  SEXAGENARY_CYCLE_BING_WU = 43;  // 丙午
+  SEXAGENARY_CYCLE_DING_WEI = 44;  // 丁未
+  SEXAGENARY_CYCLE_WU_SHEN = 45;  // 戊申
+  SEXAGENARY_CYCLE_JI_YOU = 46;  // 己酉
+  SEXAGENARY_CYCLE_GENG_XU = 47;  // 庚戌
+  SEXAGENARY_CYCLE_XIN_HAI = 48;  // 辛亥
+  SEXAGENARY_CYCLE_REN_ZI = 49;  // 壬子
+  SEXAGENARY_CYCLE_GUI_CHOU = 50;  // 癸丑
+  SEXAGENARY_CYCLE_JIA_YIN = 51;  // 甲寅
+  SEXAGENARY_CYCLE_YI_MAO = 52;  // 乙卯
+  SEXAGENARY_CYCLE_BING_CHEN = 53;  // 丙辰
+  SEXAGENARY_CYCLE_DING_SI = 54;  // 丁巳
+  SEXAGENARY_CYCLE_WU_WU = 55;  // 戊午
+  SEXAGENARY_CYCLE_JI_WEI = 56;  // 己未
+  SEXAGENARY_CYCLE_GENG_SHEN = 57;  // 庚申
+  SEXAGENARY_CYCLE_XIN_YOU = 58;  // 辛酉
+  SEXAGENARY_CYCLE_REN_XU = 59;  // 壬戌
+  SEXAGENARY_CYCLE_GUI_HAI = 60;  // 癸亥
+}
+
+enum EntitySlot {
+  ENTITY_SLOT_UNSPECIFIED = 0;
+  ENTITY_SLOT_YEAR = 1;  // 年
+  ENTITY_SLOT_MONTH = 2;  // 月
+  ENTITY_SLOT_DAY = 3;  // 日
+  ENTITY_SLOT_HOUR = 4;  // 时|時
+  ENTITY_SLOT_DA_YUN = 5;  // 大运|大運
+  ENTITY_SLOT_XIAO_YUN = 6;  // 小运|小運
+  ENTITY_SLOT_LIU_NIAN = 7;  // 流年
+  ENTITY_SLOT_LIU_YUE = 8;  // 流月
+  ENTITY_SLOT_LIU_RI = 9;  // 流日
+  ENTITY_SLOT_TAI_YUAN = 10;  // 胎元
+  ENTITY_SLOT_MING_GONG = 11;  // 命宫|命宮
+  ENTITY_SLOT_SHEN_GONG = 12;  // 身宫|身宮
+  ENTITY_SLOT_TAI_XI = 13;  // 胎息
+}
+
+enum EntityPart {
+  ENTITY_PART_UNSPECIFIED = 0;
+  ENTITY_PART_PILLAR = 1;  // 柱
+  ENTITY_PART_STEM = 2;  // 干
+  ENTITY_PART_BRANCH = 3;  // 支
+  ENTITY_PART_HIDDEN_STEM = 4;  // 藏干
+}
+
+message EntityRef {
+  EntitySlot slot = 1;
+  EntityPart part = 2;
+  optional uint32 hidden_index = 3;
+  optional uint32 node_id = 4;
+}

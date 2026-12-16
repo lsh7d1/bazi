@@ -1,0 +1,101 @@
+syntax = "proto3";
+package bazi.v1;
+import "bazi/v1/calendar.proto";
+import "bazi/v1/common.proto";
+
+enum Region {
+  REGION_UNSPECIFIED = 0;
+  REGION_MAINLAND = 1; // 中国大陆|中國大陸
+  REGION_HONG_KONG = 2; // 中国香港|中國香港
+  REGION_MACAU = 3; // 中国澳门|中國澳門
+  REGION_TAIWAN = 4; // 中国台湾|中國臺灣
+}
+enum TimePolicy {
+  TIME_POLICY_UNSPECIFIED = 0;
+  TIME_POLICY_AUTO = 1; // 地区历史时间|地區歷史時間
+  TIME_POLICY_FIXED_UTC8 = 2; // 固定东八区|固定東八區
+}
+enum FoldChoice {
+  FOLD_CHOICE_UNSPECIFIED = 0;
+  FOLD_CHOICE_REJECT = 1; // 拒绝重复时间|拒絕重複時間
+  FOLD_CHOICE_EARLIER = 2; // 较早时刻|較早時刻
+  FOLD_CHOICE_LATER = 3; // 较晚时刻|較晚時刻
+}
+enum ChartClock {
+  CHART_CLOCK_UNSPECIFIED = 0;
+  CHART_CLOCK_CIVIL = 1; // 民用时|民用時
+  CHART_CLOCK_MEAN_SOLAR = 2; // 平太阳时|平太陽時
+  CHART_CLOCK_APPARENT_SOLAR = 3; // 真太阳时|真太陽時
+}
+enum TimePrecision {
+  TIME_PRECISION_UNSPECIFIED = 0;
+  TIME_PRECISION_EXACT_SECOND = 1; // 精确时刻|精確時刻
+  TIME_PRECISION_MINUTE = 2; // 整分钟|整分鐘
+}
+enum Sex {
+  SEX_UNSPECIFIED = 0;
+  SEX_MALE = 1; // 男
+  SEX_FEMALE = 2; // 女
+}
+message ChartInput {
+  oneof date {
+    Date solar = 1;
+    LunarDate lunar = 2;
+  }
+  // Presence is required even for midnight. Lunar dates select the local record date.
+  optional int32 hour = 3;
+  optional int32 minute = 4;
+  optional int32 second = 5;
+  int32 microsecond = 6;
+  Region region = 7;
+  TimePolicy policy = 8;
+  FoldChoice fold = 9;
+  ChartClock clock = 10;
+  optional double longitude_deg = 11;
+  TimePrecision precision = 12;
+  Sex sex = 13;
+}
+message Instant {
+  int64 tt_us = 1; // relative to J2000 TT
+  int64 unix_us = 2;
+  uint64 flags = 3;
+}
+message TermEvent {
+  SolarTerm term = 1;
+  Instant instant = 2;
+}
+message SolarTime {
+  double longitude_sec = 1;
+  double eot_sec = 2;
+  CivilTime mean = 3;
+  CivilTime apparent = 4;
+}
+message TimeCandidate {
+  int64 unix_us = 1;
+  int32 offset_sec = 2;
+  bool is_dst = 3;
+}
+message TimeResolution {
+  repeated TimeCandidate candidates = 1;
+  optional uint32 selected = 2;
+  optional int64 transition_unix_sec = 3;
+  optional int32 before_offset_sec = 4;
+  optional int32 after_offset_sec = 5;
+}
+message ChartTime {
+  CivilTime civil = 1;
+  Instant birth = 2;
+  CivilTime chart_clock = 3;
+  LunarDate lunar = 4;
+  SolarTime solar = 5;
+  TermEvent previous_jie = 6;
+  TermEvent next_jie = 7;
+  int64 since_jie_us = 8;
+  int64 until_jie_us = 9;
+  TimePolicy policy = 10;
+  ChartClock clock = 11;
+  TimePrecision precision = 12;
+  Region region = 13;
+  FoldChoice fold = 14;
+  Sex sex = 15;
+}

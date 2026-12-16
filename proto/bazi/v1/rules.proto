@@ -1,0 +1,58 @@
+syntax = "proto3";
+package bazi.v1;
+
+enum DayRollover {
+  DAY_ROLLOVER_UNSPECIFIED = 0;
+  DAY_ROLLOVER_MIDNIGHT = 1; // 子正换日|子正換日
+  DAY_ROLLOVER_ZI_START = 2; // 子初换日|子初換日
+}
+enum HiddenOrder {
+  HIDDEN_ORDER_UNSPECIFIED = 0;
+  HIDDEN_ORDER_STANDARD = 1; // 标准藏干顺序|標準藏干順序
+  HIDDEN_ORDER_ALTERNATE = 2; // 备选藏干顺序|備選藏干順序
+}
+enum GrowthRule {
+  GROWTH_RULE_UNSPECIFIED = 0;
+  GROWTH_RULE_FIRE_EARTH = 1; // 火土同宫|火土同宮
+  GROWTH_RULE_WATER_EARTH = 2; // 水土同宫|水土同宮
+}
+enum DirectionRule {
+  DIRECTION_RULE_UNSPECIFIED = 0;
+  DIRECTION_RULE_YEAR_SEX = 1; // 年干阴阳与性别|年干陰陽與性別
+  DIRECTION_RULE_FORWARD = 2; // 指定顺行|指定順行
+  DIRECTION_RULE_REVERSE = 3; // 指定逆行
+}
+enum ConversionRule {
+  CONVERSION_RULE_UNSPECIFIED = 0;
+  CONVERSION_RULE_TRADITIONAL = 1; // 三日折一年
+  CONVERSION_RULE_TROPICAL = 2; // 回归年比例|回歸年比例
+}
+enum ShenShaRuleSet {
+  SHEN_SHA_RULE_SET_UNSPECIFIED = 0;
+  SHEN_SHA_RULE_SET_STANDARD = 1; // 标准神煞|標準神煞
+  SHEN_SHA_RULE_SET_DISABLED = 2; // 关闭神煞|關閉神煞
+}
+// Zero selects the engine default (1). Unsupported values are rejected.
+message BaziRuleOptions {
+  uint32 rule_set_id = 1;
+  DayRollover day_rollover = 2;
+  HiddenOrder hidden_order = 3;
+  GrowthRule growth_rule = 4;
+  DirectionRule direction = 5;
+  ConversionRule conversion = 6;
+  ShenShaRuleSet shen_sha = 7;
+}
+message EngineInfo {
+  string engine_version = 1;
+  string rules_version = 2;
+  string tzdb_version = 3;
+  string astropack_version = 4;
+  string catalog_version = 5;
+  int64 confirmed_before_unix_sec = 6;
+  uint32 abi_version = 7;
+  uint32 astronomy_model = 8;
+}
+message Metadata {
+  EngineInfo versions = 1;
+  BaziRuleOptions resolved_rules = 2;
+}

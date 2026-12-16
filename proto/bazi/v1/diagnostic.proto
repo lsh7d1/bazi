@@ -1,0 +1,42 @@
+syntax = "proto3";
+package bazi.v1;
+import "bazi/v1/common.proto";
+import "bazi/v1/time.proto";
+
+enum BoundaryType {
+  BOUNDARY_TYPE_UNSPECIFIED = 0;
+  BOUNDARY_TYPE_YEAR = 1; // 立春年界
+  BOUNDARY_TYPE_MONTH = 2; // 节令月界|節令月界
+  BOUNDARY_TYPE_PRINCIPAL = 3; // 中气|中氣
+  BOUNDARY_TYPE_DAY = 4; // 换日|換日
+  BOUNDARY_TYPE_HOUR = 5; // 换时|換時
+  BOUNDARY_TYPE_LUNAR_MONTH = 6; // 农历月初|農曆月初
+  BOUNDARY_TYPE_DST = 7; // 时区跳变|時區跳變
+}
+message Boundary {
+  BoundaryType type = 1;
+  Instant instant = 2;
+  sint64 distance_us = 3; // boundary TT minus birth TT
+  bool crosses = 4;
+  SolarTerm term = 5;
+}
+message Diagnostics {
+  // Low 12 bits as in bazi.h. Bit (15+type) near, (23+type) crosses.
+  uint64 flags = 1;
+  repeated Boundary boundaries = 2;
+  TimeResolution resolution = 3;
+}
+enum ErrorCode {
+  ERROR_CODE_UNSPECIFIED = 0;
+  ERROR_CODE_INPUT = 1; // 输入无效|輸入無效
+  ERROR_CODE_RANGE = 2; // 超出范围|超出範圍
+  ERROR_CODE_FOLD = 3; // 时间重复|時間重複
+  ERROR_CODE_GAP = 4; // 时间缺失|時間缺失
+  ERROR_CODE_RULE = 5; // 规则无效|規則無效
+  ERROR_CODE_LONGITUDE = 6; // 缺少经度|缺少經度
+  ERROR_CODE_DIRECTION = 7; // 缺少行运方向依据|缺少行運方向依據
+  ERROR_CODE_QUERY = 8; // 运势查询无效|運勢查詢無效
+}
+message BusinessError {
+  ErrorCode code = 1;
+}

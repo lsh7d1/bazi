@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "locales": [
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "counts": {
+    "boundary_type": 7,
+    "chart_clock": 3,
+    "conversion_rule": 2,
+    "day_rollover": 2,
+    "direction_rule": 3,
+    "earthly_branch": 12,
+    "entity_part": 4,
+    "entity_slot": 13,
+    "error_code": 8,
+    "five_element": 5,
+    "fold_choice": 3,
+    "growth_rule": 2,
+    "growth_stage": 12,
+    "heavenly_stem": 10,
+    "hidden_order": 2,
+    "luck_direction": 2,
+    "luck_kind": 4,
+    "na_yin": 30,
+    "region": 4,
+    "relation_id": 15,
+    "relation_role": 3,
+    "relation_scope": 10,
+    "rule_id": 151,
+    "sex": 2,
+    "sexagenary_cycle": 60,
+    "shen_sha_id": 59,
+    "shen_sha_rule_set": 2,
+    "solar_term": 24,
+    "ten_god": 10,
+    "time_policy": 2,
+    "time_precision": 2,
+    "yin_yang": 2
+  }
+}

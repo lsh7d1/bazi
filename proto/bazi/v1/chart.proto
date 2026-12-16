@@ -1,0 +1,34 @@
+syntax = "proto3";
+package bazi.v1;
+import "bazi/v1/time.proto";
+import "bazi/v1/rules.proto";
+import "bazi/v1/diagnostic.proto";
+import "bazi/v1/ganzhi.proto";
+import "bazi/v1/relationship.proto";
+import "bazi/v1/shensha.proto";
+import "bazi/v1/luck.proto";
+
+message ChartRequest {
+  ChartInput input = 1;
+  BaziRuleOptions rules = 2;
+}
+message ChartResult {
+  ChartTime time = 1;
+  repeated Pillar pillars = 2; // year, month, day, hour
+  Pillar fetal_origin = 3;
+  Pillar fetal_breath = 4;
+  Pillar life_palace = 5;
+  Pillar body_palace = 6;
+  repeated Relation relations = 7;
+  repeated ShenShaHit hits = 8;
+  LuckStart luck_start = 9;
+  repeated LuckNode major_luck = 10;
+}
+message ChartResponse {
+  Metadata metadata = 1;
+  Diagnostics diagnostics = 2;
+  oneof outcome {
+    ChartResult result = 3;
+    BusinessError error = 4;
+  }
+}

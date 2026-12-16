@@ -1,0 +1,25 @@
+syntax = "proto3";
+package bazi.v1;
+import "bazi/v1/common.proto";
+
+message StemInfo {
+  HeavenlyStem stem = 1;
+  FiveElement element = 2;
+  YinYang polarity = 3;
+  TenGod ten_god = 4;
+  bool day_master = 5;
+}
+message Pillar {
+  EntitySlot slot = 1;
+  SexagenaryCycle cycle = 2;
+  StemInfo stem = 3;
+  EarthlyBranch branch = 4;
+  FiveElement branch_element = 5;
+  YinYang branch_polarity = 6;
+  repeated StemInfo hidden = 7;
+  NaYin na_yin = 8;
+  repeated EarthlyBranch void_branches = 9;
+  GrowthStage day_growth = 10;
+  GrowthStage self_growth = 11;
+  bool in_day_void = 12;
+}

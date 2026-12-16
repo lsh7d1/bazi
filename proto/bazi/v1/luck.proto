@@ -1,0 +1,69 @@
+syntax = "proto3";
+package bazi.v1;
+import "bazi/v1/time.proto";
+import "bazi/v1/rules.proto";
+import "bazi/v1/diagnostic.proto";
+import "bazi/v1/ganzhi.proto";
+import "bazi/v1/relationship.proto";
+import "bazi/v1/shensha.proto";
+
+enum LuckDirection {
+  LUCK_DIRECTION_UNSPECIFIED = 0;
+  LUCK_DIRECTION_FORWARD = 1; // 顺行|順行
+  LUCK_DIRECTION_REVERSE = 2; // 逆行
+}
+enum LuckKind {
+  LUCK_KIND_UNSPECIFIED = 0;
+  LUCK_KIND_MAJOR = 1; // 大运|大運
+  LUCK_KIND_MINOR = 2; // 小运|小運
+  LUCK_KIND_ANNUAL = 3; // 流年
+  LUCK_KIND_MONTHLY = 4; // 流月
+}
+message LuckStart {
+  LuckDirection direction = 1;
+  Instant instant = 2;
+  uint32 years = 3;
+  uint32 months = 4;
+  uint32 days = 5;
+  uint32 hours = 6;
+  uint32 minutes = 7;
+  uint32 seconds = 8;
+}
+message LuckNode {
+  uint32 node_id = 1;
+  Pillar pillar = 2;
+  Instant start = 3;
+  Instant end = 4; // exclusive
+  uint32 step = 5;
+  uint32 year = 6; // Lichun year
+  uint32 month = 7; // Yin = 1
+  repeated Relation relations = 8;
+  repeated ShenShaHit hits = 9;
+}
+message LuckQuery {
+  LuckKind kind = 1;
+  uint32 first = 2; // one-based step or Lichun year
+  uint32 last = 3; // inclusive, zero selects first
+  uint32 month = 4; // monthly only, zero selects all twelve
+}
+message ExpandLuckRequest {
+  ChartInput input = 1;
+  BaziRuleOptions rules = 2;
+  LuckQuery query = 3;
+}
+message LuckResult {
+  repeated Pillar natal = 1;
+  LuckStart luck_start = 2;
+  repeated LuckNode nodes = 3;
+  // Supporting annual and major periods referenced by node relations.
+  // A relation holds only on the intersection of all participating intervals.
+  repeated LuckNode context = 4;
+}
+message ExpandLuckResponse {
+  Metadata metadata = 1;
+  Diagnostics diagnostics = 2;
+  oneof outcome {
+    LuckResult result = 3;
+    BusinessError error = 4;
+  }
+}

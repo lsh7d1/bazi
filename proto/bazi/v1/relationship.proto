@@ -1,0 +1,34 @@
+syntax = "proto3";
+package bazi.v1;
+import "bazi/v1/common.proto";
+
+enum RelationRole {
+  RELATION_ROLE_UNSPECIFIED = 0;
+  RELATION_ROLE_MEMBER = 1; // 成员|成員
+  RELATION_ROLE_SOURCE = 2; // 来源|來源
+  RELATION_ROLE_TARGET = 3; // 目标|目標
+}
+enum RelationScope {
+  RELATION_SCOPE_UNSPECIFIED = 0;
+  RELATION_SCOPE_NATAL = 1; // 原局
+  RELATION_SCOPE_LUCK_NATAL = 2; // 大运与原局|大運與原局
+  RELATION_SCOPE_ANNUAL_NATAL = 3; // 流年与原局|流年與原局
+  RELATION_SCOPE_ANNUAL_LUCK = 4; // 流年与大运|流年與大運
+  RELATION_SCOPE_MONTHLY_NATAL = 5; // 流月与原局|流月與原局
+  RELATION_SCOPE_MIXED = 6; // 多层组合|多層組合
+  RELATION_SCOPE_MINOR_NATAL = 7; // 小运与原局|小運與原局
+  RELATION_SCOPE_MONTHLY_LUCK = 8; // 流月与大运|流月與大運
+  RELATION_SCOPE_MONTHLY_ANNUAL = 9; // 流月与流年|流月與流年
+  RELATION_SCOPE_NODE = 10; // 运柱内部|運柱內部
+}
+message RelationParticipant {
+  EntityRef entity = 1;
+  RelationRole role = 2;
+}
+message Relation {
+  uint32 relation_id = 1;
+  uint32 rule_id = 2;
+  RelationScope scope = 3;
+  repeated RelationParticipant participants = 4;
+  FiveElement associated_element = 5;
+}
