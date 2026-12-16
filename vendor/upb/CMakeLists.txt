@@ -1,0 +1,6 @@
+file(GLOB_RECURSE upb_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/upb/*.c")
+add_library(bazi_upb STATIC ${upb_sources} third_party/utf8_range/utf8_range.c)
+target_compile_features(bazi_upb PRIVATE c_std_11)
+target_compile_options(bazi_upb PRIVATE -ffunction-sections -fdata-sections)
+target_include_directories(bazi_upb SYSTEM PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" PRIVATE third_party/utf8_range)
+set_target_properties(bazi_upb PROPERTIES POSITION_INDEPENDENT_CODE YES C_VISIBILITY_PRESET hidden)

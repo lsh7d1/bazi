@@ -1,0 +1,22 @@
+Upstream: https://github.com/google/cctz
+Commit: c16befc6773cd2cbe8aff232de744862d45f4394
+Git tree: 7bddd5b48a30a622ef0db11ed389ca571db8e708
+Archive: https://codeload.github.com/google/cctz/tar.gz/c16befc6773cd2cbe8aff232de744862d45f4394
+Archive SHA-256: 67015c8c3e77b29c410b23f85bc4194409b66018e0d9ecff4455cd7a6ad0174b
+The source archive was verified against the blob IDs in the pinned Git tree.
+License: Apache-2.0 (LICENSE.txt); src/tzfile.h is upstream public domain.
+
+This is a private subset: the civil-time headers, TZif decoder, and POSIX
+footer parser. No upstream build files, tools, tests, or zone data are shipped.
+CMakeLists.txt is local. The remaining upstream files are unchanged except for:
+
+- src/time_zone_info.{h,cc}: replace the named and fixed-offset loaders and
+  platform file readers with MakeFromSource(), a synchronous factory that calls
+  the unchanged private Load(ZoneInfoSource*) and does not retain the source.
+- src/time_zone_if.{h,cc}: remove the named/UTC factories (including libc
+  dispatch). Retain the interface, destructor and Unix-second helpers.
+- include/cctz/zone_info_source.h and src/zone_info_source.cc: remove the global
+  source factory definition and declaration. Retain the source interface.
+
+The public cctz::time_zone loaders, name cache, formatting and libc backend
+are not built. The time_zone header provides private conversion result types.

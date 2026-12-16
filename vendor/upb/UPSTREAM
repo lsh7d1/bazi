@@ -1,0 +1,13 @@
+Protocol Buffers v36.2 (upb, utf8_range)
+https://codeload.github.com/protocolbuffers/protobuf/tar.gz/refs/tags/v36.2
+SHA-256 7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530
+
+Unmodified files from src/file_lists.cmake libupb_srcs and libupb_hdrs:
+upb/{base,hash,mem,message,mini_descriptor,mini_table,port,wire}, excluding
+*.hpp and test_util, plus upb/generated_code_support.h and decode_fast/
+{dispatch,field_parsers,function_array}.h. Default CMake decoder configuration.
+Included third_party/utf8_range/{utf8_range.c,utf8_range.h,utf8_range_{neon,sse}.inc}.
+Licenses: LICENSE and third_party/utf8_range/LICENSE. CMakeLists.txt is local.
+
+Generate code with protoc, protoc-gen-upb and protoc-gen-upb_minitable from the
+same release. Upgrade all three, generated files and runtime as a unit.
