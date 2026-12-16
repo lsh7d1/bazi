@@ -1,0 +1,24 @@
+BAZI_1.0 {
+    global:
+        bazi_abi_version;
+        bazi_create_v1;
+        bazi_create_from_memory_v1;
+        bazi_destroy;
+        bazi_info_v1;
+        bazi_resolve_v1;
+        bazi_solar_v1;
+        bazi_term_v1;
+        bazi_moons_v1;
+        bazi_lunar_from_day_v1;
+        bazi_day_from_lunar_v1;
+        bazi_compute_v1;
+    local: *;
+};
+BAZI_1.1 {
+    global:
+        bazi_engine_info_v1;
+        bazi_compute_chart_v1;
+        bazi_expand_luck_v1;
+        bazi_buffer_data;
+        bazi_buffer_destroy;
+} BAZI_1.0;
