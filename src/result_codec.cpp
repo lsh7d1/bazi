@@ -135,6 +135,7 @@ void chart_result(upb_Arena* a, bazi_v1_ChartResult* out, const Astronomy& sky, 
 
 void luck_result(upb_Arena* a, bazi_v1_LuckResult* out, const Astronomy& sky,
                  const Reading& r, const Expansion& result) {
+    write_day_decision(a, checked(bazi_v1_LuckResult_mutable_day_decision(out, a)), r.request.rollover, r.chart);
     for (int i = 0; i < 4; ++i)
         pillar(a, checked(bazi_v1_LuckResult_add_natal(out, a)), r, r.natal[i], i + 1);
     if (r.start.direction) start(a, checked(bazi_v1_LuckResult_mutable_luck_start(out, a)), sky, r.start);

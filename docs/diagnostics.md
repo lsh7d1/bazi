@@ -10,6 +10,14 @@
 
 例如，按民用时零点换日，输入 23:59 整分钟，次日 00:00 是接近的日界，整分钟内没有跨越。若改用真太阳时，换日落在输入分钟的第 20 秒，则主结果仍用换日前的日柱，诊断会提示跨越日界。
 
+整分钟的 `diagnostics.clock_range` 返回输入区间首尾在实际排盘时钟上的读数（`start`、`end_inclusive`）。两端分别校正，遇到时区跳变不保证中间钟面连续。精确时刻省略此字段。
+
+## 换日依据和展示提示
+
+`chart_clock` 决定日柱、时柱。`day_decision.day_date` 是日柱公历依据日期，`hour_stem_date` 是时干的依据日期。子正换日（1，00:00）在 23 点保留当日日柱，子初换日（2，23:00）使用次日日柱；两者时干均按次日推算。只有晚子时返回另一种规则的 `alternative`，切换规则须重新请求完整盘。`civil` 和按北京时间历日计算的 `lunar` 均不随换日改变。`correction` 只包含所选时钟实际应用的修正项。
+
+排盘、行运共用 `notices`。规则差异与临界距离无关；年、月、日、时的边界提示以 `boundary_index` 指向本次诊断列表，跨越时只给不确定提示，不重复给接近提示。`affected_pillars` 表示直接涉及的柱位，`actions` 是客户端可选操作。展示使用词典 `notice_code`、`notice_severity`、`notice_action` 和 `day_rollover_description`。
+
 ## 七类边界
 
 | 边界 | 规则 |

@@ -39,12 +39,10 @@ void year_month(const Astronomy& sky, const BaziRequestV1& input, BaziChartV1& c
 
 void day_hour(int rollover, BaziChartV1& chart) {
     const auto& c = chart.chart_clock;
-    const auto days = cctz::civil_day(c.year, c.month, c.day) - epoch_day;
-    const auto day_index = days + 2440588 + 49;
-    const int late_zi = c.hour == 23;
-    chart.day = pillar(day_index + (rollover == BAZI_ZI_START && late_zi));
-    const int branch = (c.hour + 1) / 2 % 12;
-    const int hour_base = pillar(day_index + late_zi).stem;
+    const auto dates = pillar_dates(c, rollover);
+    chart.day = pillar(day_index(dates.day));
+    const int branch = chart_hour_branch(c);
+    const int hour_base = pillar(day_index(dates.hour_stem)).stem;
     chart.hour = {(hour_base * 2 + branch) % 10, branch};
 
     const auto us = c.hour * hour_us + c.minute * minute_us + c.second * second_us + c.microsecond;

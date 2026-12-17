@@ -1,4 +1,5 @@
 #include "codec.hpp"
+#include "notice_codec.hpp"
 #include "time_codec.hpp"
 
 #include <cstdio>
@@ -26,7 +27,7 @@ void info(upb_Arena* a, bazi_v1_EngineInfo* out, const BaziEngine& engine) {
     bazi_v1_EngineInfo_set_tzdb_version(out, upb_StringView_FromString(engine.zones->version()));
     bazi_v1_EngineInfo_set_engine_version(out, upb_StringView_FromString(BAZI_ENGINE_VERSION));
     bazi_v1_EngineInfo_set_rules_version(out, upb_StringView_FromString("1.0.0"));
-    bazi_v1_EngineInfo_set_catalog_version(out, upb_StringView_FromString("1.0.0"));
+    bazi_v1_EngineInfo_set_catalog_version(out, upb_StringView_FromString("1.1.0"));
     bazi_v1_EngineInfo_set_confirmed_before_unix_sec(out, engine.sky.scale.confirmed_until_unix_sec());
     bazi_v1_EngineInfo_set_abi_version(out, BAZI_ABI_VERSION);
     bazi_v1_EngineInfo_set_astronomy_model(out, 1);
@@ -136,7 +137,11 @@ BaziStatus run(Operation op, const BaziEngine* engine, const uint8_t* bytes, siz
                 checked(bazi_v1_ChartResponse_mutable_metadata(res, a)),
                 checked(bazi_v1_ChartResponse_mutable_diagnostics(res, a)), r);
             if (error) bazi_v1_BusinessError_set_code(checked(bazi_v1_ChartResponse_mutable_error(res, a)), error);
-            else chart_result(a, checked(bazi_v1_ChartResponse_mutable_result(res, a)), engine->sky, r);
+            else {
+                chart_result(a, checked(bazi_v1_ChartResponse_mutable_result(res, a)), engine->sky, r);
+                write_notices(a, r, bazi_v1_ChartResponse_diagnostics(res),
+                              [&] { return bazi_v1_ChartResponse_add_notices(res, a); });
+            }
             return encode(res, &bazi__v1__ChartResponse_msg_init, out);
         }
         auto* req = checked(bazi_v1_ExpandLuckRequest_new(a));
@@ -148,7 +153,11 @@ BaziStatus run(Operation op, const BaziEngine* engine, const uint8_t* bytes, siz
         Expansion expansion;
         if (!error) error = query(bazi_v1_ExpandLuckRequest_query(req), engine->sky, r, expansion);
         if (error) bazi_v1_BusinessError_set_code(checked(bazi_v1_ExpandLuckResponse_mutable_error(res, a)), error);
-        else luck_result(a, checked(bazi_v1_ExpandLuckResponse_mutable_result(res, a)), engine->sky, r, expansion);
+        else {
+            luck_result(a, checked(bazi_v1_ExpandLuckResponse_mutable_result(res, a)), engine->sky, r, expansion);
+            write_notices(a, r, bazi_v1_ExpandLuckResponse_diagnostics(res),
+                          [&] { return bazi_v1_ExpandLuckResponse_add_notices(res, a); });
+        }
         return encode(res, &bazi__v1__ExpandLuckResponse_msg_init, out);
     } catch (const std::bad_alloc&) { return BAZI_NO_MEMORY; }
     catch (...) { return BAZI_INTERNAL; }

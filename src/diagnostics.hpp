@@ -15,6 +15,7 @@ struct Boundary {
 };
 
 // Requires a successful chart computed from the same request.
-std::vector<Boundary> boundaries(const BaziEngine&, const BaziRequestV1&, const BaziChartV1&);
+std::vector<Boundary> boundaries(const BaziEngine&, const BaziRequestV1&, const BaziChartV1&,
+                                 BaziCivil* last_clock = nullptr);
 
 } // namespace bazi

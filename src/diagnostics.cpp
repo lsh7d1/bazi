@@ -30,7 +30,7 @@ BaziTime nearby_jump(const Zones& zones, int region, const BaziInstantV1& birth)
 } // namespace
 
 std::vector<Boundary> boundaries(const BaziEngine& engine, const BaziRequestV1& req,
-                                 const BaziChartV1& chart) {
+                                 const BaziChartV1& chart, BaziCivil* last_clock) {
     const auto& sky = engine.sky;
     const auto& birth = chart.instant;
     const auto start = birth.unix_us;
@@ -68,7 +68,7 @@ std::vector<Boundary> boundaries(const BaziEngine& engine, const BaziRequestV1& 
 
     // Compare the effective day and the two-hour period including its date.
     // This also handles a civil jump which skips a boundary or repeats an hour.
-    const auto periods = [&](int64_t u) {
+    const auto clock_at_instant = [&](int64_t u) {
         BaziCivil clock;
         if (req.clock == BAZI_CIVIL) {
             const auto& time = birth.time;
@@ -79,9 +79,13 @@ std::vector<Boundary> boundaries(const BaziEngine& engine, const BaziRequestV1& 
             sky.solar(u, req.longitude_deg, solar);
             clock = req.clock == BAZI_MEAN_SOLAR ? solar.mean : solar.apparent;
         }
-        const auto d = cctz::civil_day(clock.year, clock.month, clock.day) - epoch_day;
-        return std::make_pair(d + (req.rollover == BAZI_ZI_START && clock.hour == 23),
-                              d * 12 + (clock.hour + 1) / 2);
+        return clock;
+    };
+    if (last_clock) *last_clock = clock_at_instant(end);
+    const auto periods = [&](int64_t u) {
+        const auto clock = clock_at_instant(u);
+        const auto d = record_date(clock) - epoch_day;
+        return std::make_pair(pillar_dates(clock, req.rollover).day, d * 12 + (clock.hour + 1) / 2);
     };
     const auto report = [&](int64_t u, auto before, auto after) {
         if (before.first != after.first) add(day, u);

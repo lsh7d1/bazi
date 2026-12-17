@@ -152,6 +152,8 @@ class Business(unittest.TestCase):
             self.assertTrue(reply.diagnostics.resolution.HasField('selected'))
             self.assertEqual(reply.diagnostics.resolution.selected, index)
             self.assertEqual(reply.result.time.birth.unix_us, candidates[index].unix_us)
+            self.assertEqual(reply.result.time.correction.utc_offset_sec, candidates[index].offset_sec)
+            self.assertEqual(diag.NOTICE_CODE_DST_ADJUSTED in [n.code for n in reply.notices], index == 0)
         for region, offset in enumerate([28800, 32400, 32400, 28800], 1):
             value = birth(1979, 10, 15)
             value.region = region
@@ -173,9 +175,14 @@ class Business(unittest.TestCase):
             self.assertEqual([p.cycle for p in result.pillars[:2]], cycles)
             self.assertEqual(result.time.birth.tt_us, term.instant.tt_us + delta)
         value = birth(2000, 1, 1, 23)
-        for rollover, day in [(1, 55), (2, 56)]:
+        for rollover, day, other_day in [(1, 55, 56), (2, 56, 55)]:
             result = self.compute(value, day_rollover=rollover).result
             self.assertEqual([p.cycle for p in result.pillars[2:]], [day, 1])
+            basis = result.time.day_decision
+            self.assertTrue(basis.is_late_zi)
+            self.assertEqual((basis.day_date.day, basis.hour_stem_date.day), (rollover, 2))
+            alt = basis.alternative
+            self.assertEqual((alt.day_rollover, alt.day_cycle, alt.hour_cycle), (3 - rollover, other_day, 1))
 
     def check_references(self, owner, natal, nodes):
         def resolve(ref):

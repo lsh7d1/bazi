@@ -2,6 +2,7 @@
 #include "bazi/v1/calendar.upb.h"
 #include "civil.hpp"
 #include "diagnostics.hpp"
+#include "traits.hpp"
 
 #include <cmath>
 #include <new>
@@ -37,11 +38,29 @@ int read_date(const bazi_v1_ChartInput* input, const Lunar& calendar, BaziCivil&
     return valid_date(civil.year, civil.month, civil.day) ? 0 : bazi_v1_ERROR_CODE_INPUT;
 }
 
+void write_date(bazi_v1_Date* out, cctz::civil_day date) {
+    bazi_v1_Date_set_year(out, static_cast<int32_t>(date.year()));
+    bazi_v1_Date_set_month(out, date.month());
+    bazi_v1_Date_set_day(out, date.day());
+}
+
+void write_correction(bazi_v1_TimeCorrection* out, const BaziRequestV1& req, const BaziChartV1& chart) {
+    const auto& time = chart.instant.time;
+    const auto offset = time.offset_sec[time.selected];
+    bazi_v1_TimeCorrection_set_utc_offset_sec(out, offset);
+    bazi_v1_TimeCorrection_set_date_offset_days(out, record_date(chart.chart_clock) - record_date(req.civil));
+    if (req.clock == BAZI_CIVIL) return;
+    double total = chart.solar.longitude_sec - offset;
+    bazi_v1_TimeCorrection_set_longitude_correction_sec(out, total);
+    if (req.clock == BAZI_APPARENT_SOLAR) {
+        bazi_v1_TimeCorrection_set_eot_sec(out, chart.solar.eot_sec);
+        total += chart.solar.eot_sec;
+    }
+    bazi_v1_TimeCorrection_set_total_correction_sec(out, total);
+}
+
 void write_civil(upb_Arena* arena, bazi_v1_CivilTime* out, const BaziCivil& c) {
-    auto* date = checked(bazi_v1_CivilTime_mutable_date(out, arena));
-    bazi_v1_Date_set_year(date, c.year);
-    bazi_v1_Date_set_month(date, c.month);
-    bazi_v1_Date_set_day(date, c.day);
+    write_date(checked(bazi_v1_CivilTime_mutable_date(out, arena)), record_date(c));
     bazi_v1_CivilTime_set_hour(out, c.hour);
     bazi_v1_CivilTime_set_minute(out, c.minute);
     bazi_v1_CivilTime_set_second(out, c.second);
@@ -122,8 +141,26 @@ void write_instant(bazi_v1_Instant* out, int64_t tt_us, int64_t unix_us, uint32_
     bazi_v1_Instant_set_flags(out, flags);
 }
 
+void write_day_decision(upb_Arena* a, bazi_v1_DayDecision* out, int rollover, const BaziChartV1& chart) {
+    const auto& clock = chart.chart_clock;
+    const auto dates = pillar_dates(clock, rollover);
+    write_date(checked(bazi_v1_DayDecision_mutable_day_date(out, a)), dates.day);
+    write_date(checked(bazi_v1_DayDecision_mutable_hour_stem_date(out, a)), dates.hour_stem);
+    if (clock.hour != 23) return;
+    bazi_v1_DayDecision_set_is_late_zi(out, true);
+    const int other = rollover == BAZI_MIDNIGHT ? BAZI_ZI_START : BAZI_MIDNIGHT;
+    const auto day = pillar_dates(clock, other).day;
+    auto* alt = checked(bazi_v1_DayDecision_mutable_alternative(out, a));
+    bazi_v1_DayAlternative_set_day_rollover(alt, other + 1);
+    write_date(checked(bazi_v1_DayAlternative_mutable_day_date(alt, a)), day);
+    bazi_v1_DayAlternative_set_day_cycle(alt, mod(day_index(day), 60) + 1);
+    bazi_v1_DayAlternative_set_hour_cycle(alt, sexagenary(chart.hour) + 1);
+}
+
 void write_time(upb_Arena* arena, bazi_v1_ChartTime* out, const BaziRequestV1& req, int sex,
                 const BaziChartV1& chart) {
+    write_correction(checked(bazi_v1_ChartTime_mutable_correction(out, arena)), req, chart);
+    write_day_decision(arena, checked(bazi_v1_ChartTime_mutable_day_decision(out, arena)), req.rollover, chart);
     write_civil(arena, checked(bazi_v1_ChartTime_mutable_civil(out, arena)), req.civil);
     const auto& birth = chart.instant;
     write_instant(checked(bazi_v1_ChartTime_mutable_birth(out, arena)), birth.tt_us, birth.unix_us, birth.flags);
@@ -158,7 +195,15 @@ void write_diagnostics(upb_Arena* arena, bazi_v1_Diagnostics* out, const BaziEng
                      chart.instant.time, req.civil.microsecond);
     uint64_t flags = chart.flags & 0xfffu;
     if (status == BAZI_OK) {
-        for (const auto& e : boundaries(engine, req, chart)) {
+        BaziCivil last{};
+        const bool minute = req.precision == BAZI_WHOLE_MINUTE;
+        const auto events = boundaries(engine, req, chart, minute ? &last : nullptr);
+        if (minute) {
+            auto* range = checked(bazi_v1_Diagnostics_mutable_clock_range(out, arena));
+            write_civil(arena, checked(bazi_v1_ClockRange_mutable_start(range, arena)), chart.chart_clock);
+            write_civil(arena, checked(bazi_v1_ClockRange_mutable_end_inclusive(range, arena)), last);
+        }
+        for (const auto& e : events) {
             auto* event = checked(bazi_v1_Diagnostics_add_boundaries(out, arena));
             bazi_v1_Boundary_set_type(event, e.type);
             write_instant(checked(bazi_v1_Boundary_mutable_instant(event, arena)), e.tt_us,

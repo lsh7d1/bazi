@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(bazi VERSION 1.1.0 LANGUAGES C CXX)
+project(bazi VERSION 1.2.0 LANGUAGES C CXX)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$" OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "bazi requires a Linux x86-64 server target")
 endif()
