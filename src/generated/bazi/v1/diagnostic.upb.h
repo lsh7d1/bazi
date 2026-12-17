@@ -12,6 +12,7 @@
 #include "upb/generated_code_support.h"
 #include "bazi/v1/diagnostic.upb_minitable.h"
 #include "bazi/v1/common.upb_minitable.h"
+#include "bazi/v1/calendar.upb_minitable.h"
 #include "bazi/v1/time.upb_minitable.h"
 
 // Must be last.
@@ -28,10 +29,19 @@ typedef struct bazi_v1_Diagnostics {
   upb_Message UPB_PRIVATE(base);
 } bazi_v1_Diagnostics;
 
+typedef struct bazi_v1_ClockRange {
+  upb_Message UPB_PRIVATE(base);
+} bazi_v1_ClockRange;
+
+typedef struct bazi_v1_Notice {
+  upb_Message UPB_PRIVATE(base);
+} bazi_v1_Notice;
+
 typedef struct bazi_v1_BusinessError {
   upb_Message UPB_PRIVATE(base);
 } bazi_v1_BusinessError;
 
+struct bazi_v1_CivilTime;
 struct bazi_v1_Instant;
 struct bazi_v1_TimeResolution;
 
@@ -57,6 +67,40 @@ typedef enum {
   bazi_v1_ERROR_CODE_DIRECTION = 7,
   bazi_v1_ERROR_CODE_QUERY = 8
 } bazi_v1_ErrorCode;
+
+typedef enum {
+  bazi_v1_NOTICE_ACTION_UNSPECIFIED = 0,
+  bazi_v1_NOTICE_ACTION_COMPARE_DAY_ROLLOVER = 1,
+  bazi_v1_NOTICE_ACTION_CHANGE_DAY_ROLLOVER = 2,
+  bazi_v1_NOTICE_ACTION_CHECK_BIRTH_TIME = 3,
+  bazi_v1_NOTICE_ACTION_PROVIDE_SECONDS = 4,
+  bazi_v1_NOTICE_ACTION_VIEW_TIME_CORRECTION = 5,
+  bazi_v1_NOTICE_ACTION_VIEW_BOUNDARY = 6
+} bazi_v1_NoticeAction;
+
+typedef enum {
+  bazi_v1_NOTICE_CODE_UNSPECIFIED = 0,
+  bazi_v1_NOTICE_CODE_DAY_ROLLOVER_DIFFERENCE = 1,
+  bazi_v1_NOTICE_CODE_NEAR_DAY_BOUNDARY = 2,
+  bazi_v1_NOTICE_CODE_NEAR_HOUR_BOUNDARY = 3,
+  bazi_v1_NOTICE_CODE_NEAR_YEAR_BOUNDARY = 4,
+  bazi_v1_NOTICE_CODE_NEAR_MONTH_BOUNDARY = 5,
+  bazi_v1_NOTICE_CODE_CROSSES_DAY_BOUNDARY = 6,
+  bazi_v1_NOTICE_CODE_CROSSES_HOUR_BOUNDARY = 7,
+  bazi_v1_NOTICE_CODE_CROSSES_YEAR_BOUNDARY = 8,
+  bazi_v1_NOTICE_CODE_CROSSES_MONTH_BOUNDARY = 9,
+  bazi_v1_NOTICE_CODE_CLOCK_DATE_CHANGED = 10,
+  bazi_v1_NOTICE_CODE_CLOCK_HOUR_CHANGED = 11,
+  bazi_v1_NOTICE_CODE_DST_ADJUSTED = 12,
+  bazi_v1_NOTICE_CODE_HISTORICAL_TIME_APPROX = 13
+} bazi_v1_NoticeCode;
+
+typedef enum {
+  bazi_v1_NOTICE_SEVERITY_UNSPECIFIED = 0,
+  bazi_v1_NOTICE_SEVERITY_INFO = 1,
+  bazi_v1_NOTICE_SEVERITY_CAUTION = 2,
+  bazi_v1_NOTICE_SEVERITY_UNCERTAIN = 3
+} bazi_v1_NoticeSeverity;
 
 
 
@@ -246,12 +290,12 @@ UPB_INLINE uint64_t bazi_v1_Diagnostics_flags(const bazi_v1_Diagnostics* msg) {
   return ret;
 }
 UPB_INLINE void bazi_v1_Diagnostics_clear_boundaries(bazi_v1_Diagnostics* msg) {
-  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
 }
 UPB_INLINE const bazi_v1_Boundary* const* bazi_v1_Diagnostics_boundaries(const bazi_v1_Diagnostics* msg,
                                                   size_t* size) {
-  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__Boundary_msg_init);
   const upb_Array* arr = upb_Message_GetArray(UPB_UPCAST(msg), &field);
   if (arr) {
@@ -266,7 +310,7 @@ UPB_INLINE const bazi_v1_Boundary* const* bazi_v1_Diagnostics_boundaries(const b
 //
 UPB_INLINE const upb_Array* _bazi_v1_Diagnostics_boundaries_upb_array(
     const bazi_v1_Diagnostics* msg, size_t* size) {
-  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__Boundary_msg_init);
   const upb_Array* arr = upb_Message_GetArray(UPB_UPCAST(msg), &field);
   if (size) {
@@ -277,7 +321,7 @@ UPB_INLINE const upb_Array* _bazi_v1_Diagnostics_boundaries_upb_array(
 
 UPB_INLINE upb_Array* _bazi_v1_Diagnostics_boundaries_mutable_upb_array(
     bazi_v1_Diagnostics* msg, size_t* size, upb_Arena* arena) {
-  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__Boundary_msg_init);
   upb_Array* arr = upb_Message_GetOrCreateMutableArray(UPB_UPCAST(msg),
                                                        &field, arena);
@@ -287,20 +331,37 @@ UPB_INLINE upb_Array* _bazi_v1_Diagnostics_boundaries_mutable_upb_array(
   return arr;
 }
 UPB_INLINE void bazi_v1_Diagnostics_clear_resolution(bazi_v1_Diagnostics* msg) {
-  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(4, 6), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(7, 8), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
 }
 UPB_INLINE const struct bazi_v1_TimeResolution* bazi_v1_Diagnostics_resolution(const bazi_v1_Diagnostics* msg) {
   const struct bazi_v1_TimeResolution* default_val = NULL;
   const struct bazi_v1_TimeResolution* ret;
-  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(4, 6), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(7, 8), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__TimeResolution_msg_init);
   _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
                                     &default_val, &ret);
   return ret;
 }
 UPB_INLINE bool bazi_v1_Diagnostics_has_resolution(const bazi_v1_Diagnostics* msg) {
-  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(4, 6), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(7, 8), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  return upb_Message_HasBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE void bazi_v1_Diagnostics_clear_clock_range(bazi_v1_Diagnostics* msg) {
+  const upb_MiniTableField field = {4, UPB_SIZE(20, 40), 65, UPB_SIZE(5, 7), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE const bazi_v1_ClockRange* bazi_v1_Diagnostics_clock_range(const bazi_v1_Diagnostics* msg) {
+  const bazi_v1_ClockRange* default_val = NULL;
+  const bazi_v1_ClockRange* ret;
+  const upb_MiniTableField field = {4, UPB_SIZE(20, 40), 65, UPB_SIZE(5, 7), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__ClockRange_msg_init);
+  _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
+                                    &default_val, &ret);
+  return ret;
+}
+UPB_INLINE bool bazi_v1_Diagnostics_has_clock_range(const bazi_v1_Diagnostics* msg) {
+  const upb_MiniTableField field = {4, UPB_SIZE(20, 40), 65, UPB_SIZE(5, 7), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   return upb_Message_HasBaseField(UPB_UPCAST(msg), &field);
 }
 
@@ -310,7 +371,7 @@ UPB_INLINE void bazi_v1_Diagnostics_set_flags(bazi_v1_Diagnostics* msg, uint64_t
 }
 UPB_INLINE bazi_v1_Boundary** bazi_v1_Diagnostics_mutable_boundaries(bazi_v1_Diagnostics* msg,
                                               size_t* size) {
-  upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__Boundary_msg_init);
   upb_Array* arr = upb_Message_GetMutableArray(UPB_UPCAST(msg), &field);
   if (arr) {
@@ -325,14 +386,14 @@ UPB_INLINE bazi_v1_Boundary** bazi_v1_Diagnostics_mutable_boundaries(bazi_v1_Dia
 UPB_INLINE bazi_v1_Boundary** bazi_v1_Diagnostics_resize_boundaries(bazi_v1_Diagnostics* msg,
                                              size_t size,
                                              upb_Arena* arena) {
-  upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__Boundary_msg_init);
   return (bazi_v1_Boundary**)upb_Message_ResizeArrayUninitialized(
       UPB_UPCAST(msg), &field, size, arena);
 }
 UPB_INLINE struct bazi_v1_Boundary* bazi_v1_Diagnostics_add_boundaries(
     bazi_v1_Diagnostics* msg, upb_Arena* arena) {
-  upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_MiniTableField field = {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__Boundary_msg_init);
   upb_Array* arr = upb_Message_GetOrCreateMutableArray(
       UPB_UPCAST(msg), &field, arena);
@@ -348,7 +409,7 @@ UPB_INLINE struct bazi_v1_Boundary* bazi_v1_Diagnostics_add_boundaries(
   return sub;
 }
 UPB_INLINE void bazi_v1_Diagnostics_set_resolution(bazi_v1_Diagnostics* msg, struct bazi_v1_TimeResolution* value) {
-  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(4, 6), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_MiniTableField field = {3, UPB_SIZE(16, 32), 64, UPB_SIZE(7, 8), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
   UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__TimeResolution_msg_init);
   upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
 }
@@ -360,6 +421,356 @@ UPB_INLINE struct bazi_v1_TimeResolution* bazi_v1_Diagnostics_mutable_resolution
     if (sub) bazi_v1_Diagnostics_set_resolution(msg, sub);
   }
   return sub;
+}
+UPB_INLINE void bazi_v1_Diagnostics_set_clock_range(bazi_v1_Diagnostics* msg, bazi_v1_ClockRange* value) {
+  const upb_MiniTableField field = {4, UPB_SIZE(20, 40), 65, UPB_SIZE(5, 7), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__ClockRange_msg_init);
+  upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
+}
+UPB_INLINE struct bazi_v1_ClockRange* bazi_v1_Diagnostics_mutable_clock_range(
+    bazi_v1_Diagnostics* msg, upb_Arena* arena) {
+  struct bazi_v1_ClockRange* sub = (struct bazi_v1_ClockRange*)bazi_v1_Diagnostics_clock_range(msg);
+  if (sub == NULL) {
+    sub = (struct bazi_v1_ClockRange*)_upb_Message_New(&bazi__v1__ClockRange_msg_init, arena);
+    if (sub) bazi_v1_Diagnostics_set_clock_range(msg, sub);
+  }
+  return sub;
+}
+
+/* bazi.v1.ClockRange */
+UPB_INLINE bazi_v1_ClockRange* bazi_v1_ClockRange_new(upb_Arena* arena) {
+  return (bazi_v1_ClockRange*)_upb_Message_New(&bazi__v1__ClockRange_msg_init, arena);
+}
+UPB_INLINE bazi_v1_ClockRange* bazi_v1_ClockRange_parse(const char* buf, size_t size,
+                                        upb_Arena* arena) {
+  bazi_v1_ClockRange* ret = bazi_v1_ClockRange_new(arena);
+  if (!ret) return NULL;
+  if (upb_Decode(buf, size, UPB_UPCAST(ret), &bazi__v1__ClockRange_msg_init, NULL, 0,
+                 arena) != kUpb_DecodeStatus_Ok) {
+    return NULL;
+  }
+  return ret;
+}
+UPB_INLINE bazi_v1_ClockRange* bazi_v1_ClockRange_parse_ex(
+    const char* buf, size_t size, const upb_ExtensionRegistry* extreg,
+    int options, upb_Arena* arena) {
+  bazi_v1_ClockRange* ret = bazi_v1_ClockRange_new(arena);
+  if (!ret) return NULL;
+  if (upb_Decode(buf, size, UPB_UPCAST(ret), &bazi__v1__ClockRange_msg_init, extreg,
+                 options, arena) != kUpb_DecodeStatus_Ok) {
+    return NULL;
+  }
+  return ret;
+}
+UPB_INLINE char* bazi_v1_ClockRange_serialize(const bazi_v1_ClockRange* msg,
+                                      upb_Arena* arena, size_t* len) {
+  char* ptr;
+  (void)upb_Encode(UPB_UPCAST(msg), &bazi__v1__ClockRange_msg_init, 0, arena, &ptr, len);
+  return ptr;
+}
+UPB_INLINE char* bazi_v1_ClockRange_serialize_ex(const bazi_v1_ClockRange* msg,
+                                         int options, upb_Arena* arena,
+                                         size_t* len) {
+  char* ptr;
+  (void)upb_Encode(UPB_UPCAST(msg), &bazi__v1__ClockRange_msg_init, options, arena, &ptr, len);
+  return ptr;
+}
+UPB_INLINE void bazi_v1_ClockRange_clear_start(bazi_v1_ClockRange* msg) {
+  const upb_MiniTableField field = {1, UPB_SIZE(12, 16), 64, 6, 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE const struct bazi_v1_CivilTime* bazi_v1_ClockRange_start(const bazi_v1_ClockRange* msg) {
+  const struct bazi_v1_CivilTime* default_val = NULL;
+  const struct bazi_v1_CivilTime* ret;
+  const upb_MiniTableField field = {1, UPB_SIZE(12, 16), 64, 6, 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__CivilTime_msg_init);
+  _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
+                                    &default_val, &ret);
+  return ret;
+}
+UPB_INLINE bool bazi_v1_ClockRange_has_start(const bazi_v1_ClockRange* msg) {
+  const upb_MiniTableField field = {1, UPB_SIZE(12, 16), 64, 6, 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  return upb_Message_HasBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE void bazi_v1_ClockRange_clear_end_inclusive(bazi_v1_ClockRange* msg) {
+  const upb_MiniTableField field = {2, UPB_SIZE(16, 24), 65, UPB_SIZE(4, 5), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE const struct bazi_v1_CivilTime* bazi_v1_ClockRange_end_inclusive(const bazi_v1_ClockRange* msg) {
+  const struct bazi_v1_CivilTime* default_val = NULL;
+  const struct bazi_v1_CivilTime* ret;
+  const upb_MiniTableField field = {2, UPB_SIZE(16, 24), 65, UPB_SIZE(4, 5), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__CivilTime_msg_init);
+  _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
+                                    &default_val, &ret);
+  return ret;
+}
+UPB_INLINE bool bazi_v1_ClockRange_has_end_inclusive(const bazi_v1_ClockRange* msg) {
+  const upb_MiniTableField field = {2, UPB_SIZE(16, 24), 65, UPB_SIZE(4, 5), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  return upb_Message_HasBaseField(UPB_UPCAST(msg), &field);
+}
+
+UPB_INLINE void bazi_v1_ClockRange_set_start(bazi_v1_ClockRange* msg, struct bazi_v1_CivilTime* value) {
+  const upb_MiniTableField field = {1, UPB_SIZE(12, 16), 64, 6, 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__CivilTime_msg_init);
+  upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
+}
+UPB_INLINE struct bazi_v1_CivilTime* bazi_v1_ClockRange_mutable_start(
+    bazi_v1_ClockRange* msg, upb_Arena* arena) {
+  struct bazi_v1_CivilTime* sub = (struct bazi_v1_CivilTime*)bazi_v1_ClockRange_start(msg);
+  if (sub == NULL) {
+    sub = (struct bazi_v1_CivilTime*)_upb_Message_New(&bazi__v1__CivilTime_msg_init, arena);
+    if (sub) bazi_v1_ClockRange_set_start(msg, sub);
+  }
+  return sub;
+}
+UPB_INLINE void bazi_v1_ClockRange_set_end_inclusive(bazi_v1_ClockRange* msg, struct bazi_v1_CivilTime* value) {
+  const upb_MiniTableField field = {2, UPB_SIZE(16, 24), 65, UPB_SIZE(4, 5), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  UPB_PRIVATE(_upb_MiniTable_StrongReference)(&bazi__v1__CivilTime_msg_init);
+  upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
+}
+UPB_INLINE struct bazi_v1_CivilTime* bazi_v1_ClockRange_mutable_end_inclusive(
+    bazi_v1_ClockRange* msg, upb_Arena* arena) {
+  struct bazi_v1_CivilTime* sub = (struct bazi_v1_CivilTime*)bazi_v1_ClockRange_end_inclusive(msg);
+  if (sub == NULL) {
+    sub = (struct bazi_v1_CivilTime*)_upb_Message_New(&bazi__v1__CivilTime_msg_init, arena);
+    if (sub) bazi_v1_ClockRange_set_end_inclusive(msg, sub);
+  }
+  return sub;
+}
+
+/* bazi.v1.Notice */
+UPB_INLINE bazi_v1_Notice* bazi_v1_Notice_new(upb_Arena* arena) {
+  return (bazi_v1_Notice*)_upb_Message_New(&bazi__v1__Notice_msg_init, arena);
+}
+UPB_INLINE bazi_v1_Notice* bazi_v1_Notice_parse(const char* buf, size_t size,
+                                        upb_Arena* arena) {
+  bazi_v1_Notice* ret = bazi_v1_Notice_new(arena);
+  if (!ret) return NULL;
+  if (upb_Decode(buf, size, UPB_UPCAST(ret), &bazi__v1__Notice_msg_init, NULL, 0,
+                 arena) != kUpb_DecodeStatus_Ok) {
+    return NULL;
+  }
+  return ret;
+}
+UPB_INLINE bazi_v1_Notice* bazi_v1_Notice_parse_ex(
+    const char* buf, size_t size, const upb_ExtensionRegistry* extreg,
+    int options, upb_Arena* arena) {
+  bazi_v1_Notice* ret = bazi_v1_Notice_new(arena);
+  if (!ret) return NULL;
+  if (upb_Decode(buf, size, UPB_UPCAST(ret), &bazi__v1__Notice_msg_init, extreg,
+                 options, arena) != kUpb_DecodeStatus_Ok) {
+    return NULL;
+  }
+  return ret;
+}
+UPB_INLINE char* bazi_v1_Notice_serialize(const bazi_v1_Notice* msg,
+                                      upb_Arena* arena, size_t* len) {
+  char* ptr;
+  (void)upb_Encode(UPB_UPCAST(msg), &bazi__v1__Notice_msg_init, 0, arena, &ptr, len);
+  return ptr;
+}
+UPB_INLINE char* bazi_v1_Notice_serialize_ex(const bazi_v1_Notice* msg,
+                                         int options, upb_Arena* arena,
+                                         size_t* len) {
+  char* ptr;
+  (void)upb_Encode(UPB_UPCAST(msg), &bazi__v1__Notice_msg_init, options, arena, &ptr, len);
+  return ptr;
+}
+UPB_INLINE void bazi_v1_Notice_clear_code(bazi_v1_Notice* msg) {
+  const upb_MiniTableField field = {1, 12, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE int32_t bazi_v1_Notice_code(const bazi_v1_Notice* msg) {
+  int32_t default_val = 0;
+  int32_t ret;
+  const upb_MiniTableField field = {1, 12, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
+                                    &default_val, &ret);
+  return ret;
+}
+UPB_INLINE void bazi_v1_Notice_clear_severity(bazi_v1_Notice* msg) {
+  const upb_MiniTableField field = {2, 16, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE int32_t bazi_v1_Notice_severity(const bazi_v1_Notice* msg) {
+  int32_t default_val = 0;
+  int32_t ret;
+  const upb_MiniTableField field = {2, 16, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
+                                    &default_val, &ret);
+  return ret;
+}
+UPB_INLINE void bazi_v1_Notice_clear_affected_pillars(bazi_v1_Notice* msg) {
+  const upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE int32_t const* bazi_v1_Notice_affected_pillars(const bazi_v1_Notice* msg,
+                                                  size_t* size) {
+  const upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_Array* arr = upb_Message_GetArray(UPB_UPCAST(msg), &field);
+  if (arr) {
+    if (size) *size = arr->UPB_PRIVATE(size);
+    return (int32_t const*)upb_Array_DataPtr(arr);
+  } else {
+    if (size) *size = 0;
+    return NULL;
+  }
+}
+
+//
+UPB_INLINE const upb_Array* _bazi_v1_Notice_affected_pillars_upb_array(
+    const bazi_v1_Notice* msg, size_t* size) {
+  const upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_Array* arr = upb_Message_GetArray(UPB_UPCAST(msg), &field);
+  if (size) {
+    *size = arr ? arr->UPB_PRIVATE(size) : 0;
+  }
+  return arr;
+}
+
+UPB_INLINE upb_Array* _bazi_v1_Notice_affected_pillars_mutable_upb_array(
+    bazi_v1_Notice* msg, size_t* size, upb_Arena* arena) {
+  const upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Array* arr = upb_Message_GetOrCreateMutableArray(UPB_UPCAST(msg),
+                                                       &field, arena);
+  if (size) {
+    *size = arr ? arr->UPB_PRIVATE(size) : 0;
+  }
+  return arr;
+}
+UPB_INLINE void bazi_v1_Notice_clear_actions(bazi_v1_Notice* msg) {
+  const upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE int32_t const* bazi_v1_Notice_actions(const bazi_v1_Notice* msg,
+                                                  size_t* size) {
+  const upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_Array* arr = upb_Message_GetArray(UPB_UPCAST(msg), &field);
+  if (arr) {
+    if (size) *size = arr->UPB_PRIVATE(size);
+    return (int32_t const*)upb_Array_DataPtr(arr);
+  } else {
+    if (size) *size = 0;
+    return NULL;
+  }
+}
+
+//
+UPB_INLINE const upb_Array* _bazi_v1_Notice_actions_upb_array(
+    const bazi_v1_Notice* msg, size_t* size) {
+  const upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  const upb_Array* arr = upb_Message_GetArray(UPB_UPCAST(msg), &field);
+  if (size) {
+    *size = arr ? arr->UPB_PRIVATE(size) : 0;
+  }
+  return arr;
+}
+
+UPB_INLINE upb_Array* _bazi_v1_Notice_actions_mutable_upb_array(
+    bazi_v1_Notice* msg, size_t* size, upb_Arena* arena) {
+  const upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Array* arr = upb_Message_GetOrCreateMutableArray(UPB_UPCAST(msg),
+                                                       &field, arena);
+  if (size) {
+    *size = arr ? arr->UPB_PRIVATE(size) : 0;
+  }
+  return arr;
+}
+UPB_INLINE void bazi_v1_Notice_clear_boundary_index(bazi_v1_Notice* msg) {
+  const upb_MiniTableField field = {5, UPB_SIZE(28, 20), 64, kUpb_NoSub, 13, (int)kUpb_FieldMode_Scalar | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  upb_Message_ClearBaseField(UPB_UPCAST(msg), &field);
+}
+UPB_INLINE uint32_t bazi_v1_Notice_boundary_index(const bazi_v1_Notice* msg) {
+  uint32_t default_val = (uint32_t)0u;
+  uint32_t ret;
+  const upb_MiniTableField field = {5, UPB_SIZE(28, 20), 64, kUpb_NoSub, 13, (int)kUpb_FieldMode_Scalar | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  _upb_Message_GetNonExtensionField(UPB_UPCAST(msg), &field,
+                                    &default_val, &ret);
+  return ret;
+}
+UPB_INLINE bool bazi_v1_Notice_has_boundary_index(const bazi_v1_Notice* msg) {
+  const upb_MiniTableField field = {5, UPB_SIZE(28, 20), 64, kUpb_NoSub, 13, (int)kUpb_FieldMode_Scalar | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  return upb_Message_HasBaseField(UPB_UPCAST(msg), &field);
+}
+
+UPB_INLINE void bazi_v1_Notice_set_code(bazi_v1_Notice* msg, int32_t value) {
+  const upb_MiniTableField field = {1, 12, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
+}
+UPB_INLINE void bazi_v1_Notice_set_severity(bazi_v1_Notice* msg, int32_t value) {
+  const upb_MiniTableField field = {2, 16, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
+}
+UPB_INLINE int32_t* bazi_v1_Notice_mutable_affected_pillars(bazi_v1_Notice* msg,
+                                              size_t* size) {
+  upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Array* arr = upb_Message_GetMutableArray(UPB_UPCAST(msg), &field);
+  if (arr) {
+    if (size) *size = arr->UPB_PRIVATE(size);
+    return (int32_t*)upb_Array_MutableDataPtr(arr);
+  } else {
+    if (size) *size = 0;
+    return NULL;
+  }
+}
+
+UPB_INLINE int32_t* bazi_v1_Notice_resize_affected_pillars(bazi_v1_Notice* msg,
+                                             size_t size,
+                                             upb_Arena* arena) {
+  upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  return (int32_t*)upb_Message_ResizeArrayUninitialized(
+      UPB_UPCAST(msg), &field, size, arena);
+}
+UPB_INLINE bool bazi_v1_Notice_add_affected_pillars(bazi_v1_Notice* msg, int32_t val,
+                                      upb_Arena* arena) {
+  upb_MiniTableField field = {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Array* arr = upb_Message_GetOrCreateMutableArray(
+      UPB_UPCAST(msg), &field, arena);
+  if (!arr || !UPB_PRIVATE(_upb_Array_ResizeUninitialized)(
+                  arr, arr->UPB_PRIVATE(size) + 1, arena)) {
+    return false;
+  }
+  UPB_PRIVATE(_upb_Array_Set)
+  (arr, arr->UPB_PRIVATE(size) - 1, &val, sizeof(val));
+  return true;
+}
+UPB_INLINE int32_t* bazi_v1_Notice_mutable_actions(bazi_v1_Notice* msg,
+                                              size_t* size) {
+  upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Array* arr = upb_Message_GetMutableArray(UPB_UPCAST(msg), &field);
+  if (arr) {
+    if (size) *size = arr->UPB_PRIVATE(size);
+    return (int32_t*)upb_Array_MutableDataPtr(arr);
+  } else {
+    if (size) *size = 0;
+    return NULL;
+  }
+}
+
+UPB_INLINE int32_t* bazi_v1_Notice_resize_actions(bazi_v1_Notice* msg,
+                                             size_t size,
+                                             upb_Arena* arena) {
+  upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  return (int32_t*)upb_Message_ResizeArrayUninitialized(
+      UPB_UPCAST(msg), &field, size, arena);
+}
+UPB_INLINE bool bazi_v1_Notice_add_actions(bazi_v1_Notice* msg, int32_t val,
+                                      upb_Arena* arena) {
+  upb_MiniTableField field = {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)};
+  upb_Array* arr = upb_Message_GetOrCreateMutableArray(
+      UPB_UPCAST(msg), &field, arena);
+  if (!arr || !UPB_PRIVATE(_upb_Array_ResizeUninitialized)(
+                  arr, arr->UPB_PRIVATE(size) + 1, arena)) {
+    return false;
+  }
+  UPB_PRIVATE(_upb_Array_Set)
+  (arr, arr->UPB_PRIVATE(size) - 1, &val, sizeof(val));
+  return true;
+}
+UPB_INLINE void bazi_v1_Notice_set_boundary_index(bazi_v1_Notice* msg, uint32_t value) {
+  const upb_MiniTableField field = {5, UPB_SIZE(28, 20), 64, kUpb_NoSub, 13, (int)kUpb_FieldMode_Scalar | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)};
+  upb_Message_SetBaseField((upb_Message*)msg, &field, &value);
 }
 
 /* bazi.v1.BusinessError */

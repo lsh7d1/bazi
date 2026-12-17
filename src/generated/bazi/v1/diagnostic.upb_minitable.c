@@ -10,6 +10,7 @@
 #include "upb/generated_code_support.h"
 #include "bazi/v1/diagnostic.upb_minitable.h"
 #include "bazi/v1/common.upb_minitable.h"
+#include "bazi/v1/calendar.upb_minitable.h"
 #include "bazi/v1/time.upb_minitable.h"
 
 // Must be last.
@@ -51,31 +52,95 @@ const upb_MiniTable bazi__v1__Boundary_msg_init = {
 };
 
 typedef struct {
-  upb_MiniTableField fields[3];
-  upb_MiniTableSubInternal subs[2];
+  upb_MiniTableField fields[4];
+  upb_MiniTableSubInternal subs[3];
 } bazi__v1__Diagnostics_msg_init_Fields;
 
 static const bazi__v1__Diagnostics_msg_init_Fields bazi_v1_Diagnostics__fields = {{
   {1, UPB_SIZE(24, 16), 0, kUpb_NoSub, 4, (int)kUpb_FieldMode_Scalar | ((int)kUpb_FieldRep_8Byte << kUpb_FieldRep_Shift)},
-  {2, UPB_SIZE(12, 24), 0, UPB_SIZE(6, 7), 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
-  {3, UPB_SIZE(16, 32), 64, UPB_SIZE(4, 6), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+  {2, UPB_SIZE(12, 24), 0, 9, 11, (int)kUpb_FieldMode_Array | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+  {3, UPB_SIZE(16, 32), 64, UPB_SIZE(7, 8), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+  {4, UPB_SIZE(20, 40), 65, UPB_SIZE(5, 7), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
  },
   {
   {.UPB_PRIVATE(submsg) = &bazi__v1__Boundary_msg_init},
   {.UPB_PRIVATE(submsg) = &bazi__v1__TimeResolution_msg_init},
+  {.UPB_PRIVATE(submsg) = &bazi__v1__ClockRange_msg_init},
 }};
 
 const upb_MiniTable bazi__v1__Diagnostics_msg_init = {
   &bazi_v1_Diagnostics__fields.fields[0],
-  UPB_SIZE(32, 40), 3, kUpb_ExtMode_NonExtendable, 3, UPB_FASTTABLE_MASK(24), 0,
+  UPB_SIZE(32, 48), 4, kUpb_ExtMode_NonExtendable, 4, UPB_FASTTABLE_MASK(56), 0,
 #ifdef UPB_TRACING_ENABLED
   "bazi.v1.Diagnostics",
 #endif
   UPB_FASTTABLE_INIT({
     {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
     {0x001000003f000008, &upb_DecodeFast_Varint64_Scalar_Tag1Byte},
-    {0x001800003f050012, &upb_DecodeFast_Message_Repeated_Tag1Byte},
-    {0x002000000006001a, &upb_DecodeFast_Message_Scalar_Tag1Byte},
+    {0x001800003f060012, &upb_DecodeFast_Message_Repeated_Tag1Byte},
+    {0x002000000007001a, &upb_DecodeFast_Message_Scalar_Tag1Byte},
+    {0x0028000001080022, &upb_DecodeFast_Message_Scalar_Tag1Byte},
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+  })
+};
+
+typedef struct {
+  upb_MiniTableField fields[2];
+  upb_MiniTableSubInternal subs[2];
+} bazi__v1__ClockRange_msg_init_Fields;
+
+static const bazi__v1__ClockRange_msg_init_Fields bazi_v1_ClockRange__fields = {{
+  {1, UPB_SIZE(12, 16), 64, 6, 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+  {2, UPB_SIZE(16, 24), 65, UPB_SIZE(4, 5), 11, (int)kUpb_FieldMode_Scalar | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+ },
+  {
+  {.UPB_PRIVATE(submsg) = &bazi__v1__CivilTime_msg_init},
+  {.UPB_PRIVATE(submsg) = &bazi__v1__CivilTime_msg_init},
+}};
+
+const upb_MiniTable bazi__v1__ClockRange_msg_init = {
+  &bazi_v1_ClockRange__fields.fields[0],
+  UPB_SIZE(24, 32), 2, kUpb_ExtMode_NonExtendable, 2, UPB_FASTTABLE_MASK(24), 0,
+#ifdef UPB_TRACING_ENABLED
+  "bazi.v1.ClockRange",
+#endif
+  UPB_FASTTABLE_INIT({
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+    {0x001000000003000a, &upb_DecodeFast_Message_Scalar_Tag1Byte},
+    {0x0018000001040012, &upb_DecodeFast_Message_Scalar_Tag1Byte},
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+  })
+};
+
+typedef struct {
+  upb_MiniTableField fields[5];
+} bazi__v1__Notice_msg_init_Fields;
+
+static const bazi__v1__Notice_msg_init_Fields bazi_v1_Notice__fields = {{
+  {1, 12, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)},
+  {2, 16, 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Scalar | (int)kUpb_LabelFlags_IsAlternate | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)},
+  {3, UPB_SIZE(20, 24), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+  {4, UPB_SIZE(24, 32), 0, kUpb_NoSub, 5, (int)kUpb_FieldMode_Array | (int)kUpb_LabelFlags_IsPacked | (int)kUpb_LabelFlags_IsAlternate | ((int)UPB_SIZE(kUpb_FieldRep_4Byte, kUpb_FieldRep_8Byte) << kUpb_FieldRep_Shift)},
+  {5, UPB_SIZE(28, 20), 64, kUpb_NoSub, 13, (int)kUpb_FieldMode_Scalar | ((int)kUpb_FieldRep_4Byte << kUpb_FieldRep_Shift)},
+}};
+
+const upb_MiniTable bazi__v1__Notice_msg_init = {
+  &bazi_v1_Notice__fields.fields[0],
+  UPB_SIZE(32, 40), 5, kUpb_ExtMode_NonExtendable, 5, UPB_FASTTABLE_MASK(56), 0,
+#ifdef UPB_TRACING_ENABLED
+  "bazi.v1.Notice",
+#endif
+  UPB_FASTTABLE_INIT({
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+    {0x000c00003f000008, &upb_DecodeFast_Varint32_Scalar_Tag1Byte},
+    {0x001000003f000010, &upb_DecodeFast_Varint32_Scalar_Tag1Byte},
+    {0x001800003f00001a, &upb_DecodeFast_Varint32_Packed_Tag1Byte},
+    {0x002000003f000022, &upb_DecodeFast_Varint32_Packed_Tag1Byte},
+    {0x0014000000000028, &upb_DecodeFast_Varint32_Scalar_Tag1Byte},
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
+    {0x0000000000000000, &_upb_FastDecoder_DecodeUnknown},
   })
 };
 
@@ -99,9 +164,11 @@ const upb_MiniTable bazi__v1__BusinessError_msg_init = {
   })
 };
 
-static const upb_MiniTable *messages_layout_bazi_v1_diagnostic_proto_upb_file_layout[3] = {
+static const upb_MiniTable *messages_layout_bazi_v1_diagnostic_proto_upb_file_layout[5] = {
   &bazi__v1__Boundary_msg_init,
   &bazi__v1__Diagnostics_msg_init,
+  &bazi__v1__ClockRange_msg_init,
+  &bazi__v1__Notice_msg_init,
   &bazi__v1__BusinessError_msg_init,
 };
 
@@ -109,7 +176,7 @@ const upb_MiniTableFile bazi_v1_diagnostic_proto_upb_file_layout = {
   messages_layout_bazi_v1_diagnostic_proto_upb_file_layout,
   NULL,
   NULL,
-  3,
+  5,
   0,
   0,
 };

@@ -7,8 +7,18 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 LOCALES = ('zh-Hans', 'zh-Hant')
+DAY_ROLLOVER_DESCRIPTION = {
+    '1': [
+        '按排盘时钟在 00:00 换日。23:00 至午夜前仍用当日日柱，时干按次日天干推算。',
+        '按排盤時鐘在 00:00 換日。23:00 至午夜前仍用當日日柱，時干按次日天干推算。',
+    ],
+    '2': [
+        '按排盘时钟在 23:00 换日。从子时开始就用次日日柱，时干按次日天干推算。',
+        '按排盤時鐘在 23:00 換日。從子時開始就用次日日柱，時干按次日天干推算。',
+    ],
+}
 COMMON = {
     'heavenly_stem': 10, 'earthly_branch': 12, 'five_element': 5, 'yin_yang': 2,
     'ten_god': 10, 'growth_stage': 12, 'na_yin': 30, 'solar_term': 24,
@@ -81,6 +91,12 @@ def load_groups(root):
     for path in sorted(proto.glob('*.proto')):
         if path.name != 'common.proto':
             read_enums(path, groups)
+
+    if groups.get('day_rollover', {}).keys() != DAY_ROLLOVER_DESCRIPTION.keys():
+        raise ValueError('day_rollover_description IDs must match DayRollover')
+    if 'day_rollover_description' in groups:
+        raise ValueError('duplicate group day_rollover_description')
+    groups['day_rollover_description'] = DAY_ROLLOVER_DESCRIPTION
 
     enums = set(groups)
     for filename, required in [('shensha.json', 'shen_sha_id'), ('relations.json', 'relation_id')]:

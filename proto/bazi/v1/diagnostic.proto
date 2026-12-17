@@ -1,6 +1,7 @@
 syntax = "proto3";
 package bazi.v1;
 import "bazi/v1/common.proto";
+import "bazi/v1/calendar.proto";
 import "bazi/v1/time.proto";
 
 enum BoundaryType {
@@ -25,6 +26,49 @@ message Diagnostics {
   uint64 flags = 1;
   repeated Boundary boundaries = 2;
   TimeResolution resolution = 3;
+  ClockRange clock_range = 4; // only for whole-minute precision
+}
+message ClockRange {
+  CivilTime start = 1;
+  CivilTime end_inclusive = 2; // chart clock at the last microsecond of the input minute
+}
+enum NoticeCode {
+  NOTICE_CODE_UNSPECIFIED = 0;
+  NOTICE_CODE_DAY_ROLLOVER_DIFFERENCE = 1; // 换日规则不同，日柱也不同|換日規則不同，日柱也不同
+  NOTICE_CODE_NEAR_DAY_BOUNDARY = 2; // 接近日界
+  NOTICE_CODE_NEAR_HOUR_BOUNDARY = 3; // 接近时界|接近時界
+  NOTICE_CODE_NEAR_YEAR_BOUNDARY = 4; // 接近年界
+  NOTICE_CODE_NEAR_MONTH_BOUNDARY = 5; // 接近月界
+  NOTICE_CODE_CROSSES_DAY_BOUNDARY = 6; // 出生时间范围跨越日界|出生時間範圍跨越日界
+  NOTICE_CODE_CROSSES_HOUR_BOUNDARY = 7; // 出生时间范围跨越时界|出生時間範圍跨越時界
+  NOTICE_CODE_CROSSES_YEAR_BOUNDARY = 8; // 出生时间范围跨越年界|出生時間範圍跨越年界
+  NOTICE_CODE_CROSSES_MONTH_BOUNDARY = 9; // 出生时间范围跨越月界|出生時間範圍跨越月界
+  NOTICE_CODE_CLOCK_DATE_CHANGED = 10; // 排盘日期与输入日期不同|排盤日期與輸入日期不同
+  NOTICE_CODE_CLOCK_HOUR_CHANGED = 11; // 排盘时辰与输入时辰不同|排盤時辰與輸入時辰不同
+  NOTICE_CODE_DST_ADJUSTED = 12; // 已按夏令时调整|已按夏令時間調整
+  NOTICE_CODE_HISTORICAL_TIME_APPROX = 13; // 历史时间为估算值|歷史時間為估算值
+}
+enum NoticeSeverity {
+  NOTICE_SEVERITY_UNSPECIFIED = 0;
+  NOTICE_SEVERITY_INFO = 1; // 提示
+  NOTICE_SEVERITY_CAUTION = 2; // 注意
+  NOTICE_SEVERITY_UNCERTAIN = 3; // 结果不确定|結果不確定
+}
+enum NoticeAction {
+  NOTICE_ACTION_UNSPECIFIED = 0;
+  NOTICE_ACTION_COMPARE_DAY_ROLLOVER = 1; // 对比换日规则|對比換日規則
+  NOTICE_ACTION_CHANGE_DAY_ROLLOVER = 2; // 更改换日规则|更改換日規則
+  NOTICE_ACTION_CHECK_BIRTH_TIME = 3; // 核对出生时间|核對出生時間
+  NOTICE_ACTION_PROVIDE_SECONDS = 4; // 补充出生秒数|補充出生秒數
+  NOTICE_ACTION_VIEW_TIME_CORRECTION = 5; // 查看时间校正|查看時間校正
+  NOTICE_ACTION_VIEW_BOUNDARY = 6; // 查看边界详情|查看邊界詳情
+}
+message Notice {
+  NoticeCode code = 1;
+  NoticeSeverity severity = 2;
+  repeated EntitySlot affected_pillars = 3;
+  repeated NoticeAction actions = 4;
+  optional uint32 boundary_index = 5; // Zero-based index into Diagnostics.boundaries.
 }
 enum ErrorCode {
   ERROR_CODE_UNSPECIFIED = 0;

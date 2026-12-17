@@ -19,6 +19,18 @@ class OfficialCatalogTest(unittest.TestCase):
     def test_checked_in_outputs(self):
         subprocess.run([sys.executable, '-I', ROOT / 'tools/catalog.py', '--check'], check=True)
 
+    def test_day_rollover_and_notices(self):
+        for locale, change in [('zh-Hans', '换日'), ('zh-Hant', '換日')]:
+            with self.subTest(locale=locale):
+                groups = json.loads((ROOT / 'catalog' / (locale + '.json')).read_bytes())
+                for group, count in [('notice_code', 13), ('notice_severity', 3), ('notice_action', 6)]:
+                    self.assertEqual(set(groups[group]), {str(i) for i in range(1, count + 1)})
+                for group in ('day_rollover', 'day_rollover_description'):
+                    self.assertEqual(set(groups[group]), {'1', '2'})
+                    for number, time in [('1', '00:00'), ('2', '23:00')]:
+                        self.assertIn(time, groups[group][number])
+                        self.assertIn(change, groups[group][number])
+
 
 class CatalogTest(unittest.TestCase):
     def setUp(self):
@@ -32,7 +44,8 @@ class CatalogTest(unittest.TestCase):
         shutil.copyfile(ROOT / 'tools/catalog.py', self.tool)
         proto = root / 'proto/bazi/v1'
         proto.mkdir(parents=True)
-        shutil.copyfile(ROOT / 'proto/bazi/v1/common.proto', proto / 'common.proto')
+        for name in ('common.proto', 'rules.proto'):
+            shutil.copyfile(ROOT / 'proto/bazi/v1' / name, proto / name)
         self.sample = proto / 'sample.proto'
         self.sample.write_text(SAMPLE, encoding='utf-8')
         self.shensha = self.catalog / 'shensha.json'
@@ -50,7 +63,7 @@ class CatalogTest(unittest.TestCase):
         self.cli()
         self.cli('--check')
         manifest = json.loads((self.catalog / 'manifest.json').read_bytes())
-        self.assertEqual(manifest['version'], '1.0.0')
+        self.assertEqual(manifest['version'], '1.1.0')
         self.assertEqual(manifest['locales'], ['zh-Hans', 'zh-Hant'])
         for locale, hour, star, clash in [('zh-Hans', '时', '华盖', '冲'), ('zh-Hant', '時', '華蓋', '沖')]:
             groups = json.loads((self.catalog / (locale + '.json')).read_bytes())

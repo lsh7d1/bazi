@@ -58,6 +58,7 @@ message LuckResult {
   // Supporting annual and major periods referenced by node relations.
   // A relation holds only on the intersection of all participating intervals.
   repeated LuckNode context = 4;
+  DayDecision day_decision = 5;
 }
 message ExpandLuckResponse {
   Metadata metadata = 1;
@@ -66,4 +67,5 @@ message ExpandLuckResponse {
     LuckResult result = 3;
     BusinessError error = 4;
   }
+  repeated Notice notices = 5;
 }

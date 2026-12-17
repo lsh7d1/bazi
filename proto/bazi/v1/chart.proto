@@ -31,4 +31,5 @@ message ChartResponse {
     ChartResult result = 3;
     BusinessError error = 4;
   }
+  repeated Notice notices = 5;
 }

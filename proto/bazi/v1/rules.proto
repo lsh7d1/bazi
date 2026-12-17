@@ -3,8 +3,8 @@ package bazi.v1;
 
 enum DayRollover {
   DAY_ROLLOVER_UNSPECIFIED = 0;
-  DAY_ROLLOVER_MIDNIGHT = 1; // 子正换日|子正換日
-  DAY_ROLLOVER_ZI_START = 2; // 子初换日|子初換日
+  DAY_ROLLOVER_MIDNIGHT = 1; // 子正换日（00:00）|子正換日（00:00）
+  DAY_ROLLOVER_ZI_START = 2; // 子初换日（23:00）|子初換日（23:00）
 }
 enum HiddenOrder {
   HIDDEN_ORDER_UNSPECIFIED = 0;

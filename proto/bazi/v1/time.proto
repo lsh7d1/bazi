@@ -2,6 +2,7 @@ syntax = "proto3";
 package bazi.v1;
 import "bazi/v1/calendar.proto";
 import "bazi/v1/common.proto";
+import "bazi/v1/rules.proto";
 
 enum Region {
   REGION_UNSPECIFIED = 0;
@@ -98,4 +99,29 @@ message ChartTime {
   Region region = 13;
   FoldChoice fold = 14;
   Sex sex = 15;
+  TimeCorrection correction = 16;
+  DayDecision day_decision = 17;
+}
+
+// Only corrections applied to chart_clock are present, even if solar was computed.
+message TimeCorrection {
+  int32 utc_offset_sec = 1;
+  optional double longitude_correction_sec = 2;
+  optional double eot_sec = 3;
+  double total_correction_sec = 4;
+  int32 date_offset_days = 5; // chart_clock.date minus civil.date
+}
+
+message DayDecision {
+  bool is_late_zi = 1; // [23:00, 24:00) on chart_clock
+  Date day_date = 2; // Gregorian basis of the day pillar, not the lunar record
+  Date hour_stem_date = 3;
+  DayAlternative alternative = 4; // present only when switching rules changes the day
+}
+
+message DayAlternative {
+  DayRollover day_rollover = 1;
+  Date day_date = 2;
+  SexagenaryCycle day_cycle = 3;
+  SexagenaryCycle hour_cycle = 4;
 }

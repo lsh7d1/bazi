@@ -25,6 +25,9 @@ extern const upb_MiniTable bazi__v1__SolarTime_msg_init;
 extern const upb_MiniTable bazi__v1__TimeCandidate_msg_init;
 extern const upb_MiniTable bazi__v1__TimeResolution_msg_init;
 extern const upb_MiniTable bazi__v1__ChartTime_msg_init;
+extern const upb_MiniTable bazi__v1__TimeCorrection_msg_init;
+extern const upb_MiniTable bazi__v1__DayDecision_msg_init;
+extern const upb_MiniTable bazi__v1__DayAlternative_msg_init;
 
 extern const upb_MiniTableFile bazi_v1_time_proto_upb_file_layout;
 

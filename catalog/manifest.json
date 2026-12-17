@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "locales": [
     "zh-Hans",
     "zh-Hant"
@@ -9,6 +9,7 @@
     "chart_clock": 3,
     "conversion_rule": 2,
     "day_rollover": 2,
+    "day_rollover_description": 2,
     "direction_rule": 3,
     "earthly_branch": 12,
     "entity_part": 4,
@@ -23,6 +24,9 @@
     "luck_direction": 2,
     "luck_kind": 4,
     "na_yin": 30,
+    "notice_action": 6,
+    "notice_code": 13,
+    "notice_severity": 3,
     "region": 4,
     "relation_id": 15,
     "relation_role": 3,

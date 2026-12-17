@@ -20,6 +20,8 @@ extern "C" {
 
 extern const upb_MiniTable bazi__v1__Boundary_msg_init;
 extern const upb_MiniTable bazi__v1__Diagnostics_msg_init;
+extern const upb_MiniTable bazi__v1__ClockRange_msg_init;
+extern const upb_MiniTable bazi__v1__Notice_msg_init;
 extern const upb_MiniTable bazi__v1__BusinessError_msg_init;
 
 extern const upb_MiniTableFile bazi_v1_diagnostic_proto_upb_file_layout;
